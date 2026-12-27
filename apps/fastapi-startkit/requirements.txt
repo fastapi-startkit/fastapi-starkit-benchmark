@@ -1,4 +1,0 @@
-fastapi-startkit[fastapi]==0.78.11
-httptools==0.9.0
-uvicorn==0.58.0
-uvloop==0.24.0

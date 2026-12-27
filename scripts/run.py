@@ -15,8 +15,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-CONTENDERS = ["xito", "axum", "starlette-uvicorn", "starlette-granian", "fastapi",
-              "fastapi-startkit", "laravel"]
+CONTENDERS = ["xito", "axum", "starlette-uvicorn", "starlette-granian"]
 MODES = ["one", "all"]
 PORT = 8000
 BODY = json.dumps({
@@ -165,10 +164,8 @@ class Bench:
                 "grep MemTotal /proc/meminfo; sysctl net.core.somaxconn net.ipv4.tcp_congestion_control").strip())
         self.write(kind="versions", details=self.server.run(
             "build/xito/.codon/bin/codon --version; build/venv/starlette/bin/python --version; "
-            "for app in starlette fastapi fastapi-startkit; do echo \"$app:\"; "
-            "build/uv/uv pip freeze --python build/venv/$app/bin/python"
-            " | grep -E '^(fastapi|fastapi-startkit|granian|pydantic|starlette|uvicorn|uvloop|httptools)=='; done; "
-            "grep -A1 'name = \"laravel-rust\"' apps/laravel/Cargo.lock; "
+            "build/uv/uv pip freeze --python build/venv/starlette/bin/python"
+            " | grep -E '^(granian|starlette|uvicorn|uvloop|httptools)=='; "
             "RUSTUP_HOME=build/rustup build/cargo/bin/rustc --version; "
             "grep -A1 -E 'name = \"(axum|hyper|tokio)\"' apps/axum/Cargo.lock").strip())
         self.write(kind="settings", **{k: v for k, v in vars(self.args).items()

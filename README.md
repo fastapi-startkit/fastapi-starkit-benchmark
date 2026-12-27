@@ -6,11 +6,8 @@ Compares plain HTTP speed: no database, no templates, no TLS. The setup follows 
 |---|---|
 | [Xito](apps/xito/app.py) | its own, compiled with Codon |
 | [Axum](apps/axum/src/main.rs) | Hyper on Tokio, compiled with Rust |
-| [Laravel Rust](apps/laravel/src/main.rs) | Hyper on Tokio, compiled with Rust |
 | [Starlette](apps/starlette/app.py) | Uvicorn (uvloop, httptools) |
 | [Starlette](apps/starlette/app.py) | Granian (uvloop) |
-| [FastAPI](apps/fastapi/app.py) | Uvicorn (uvloop, httptools) |
-| [FastAPI Startkit](apps/fastapi-startkit/app.py) | Uvicorn (uvloop, httptools) |
 
 Each app has three endpoints:
 
@@ -44,8 +41,6 @@ Axum is 3 to 10% ahead of Xito on the first two tests, and the echo test is abou
 
 Starlette on Uvicorn had 49 timeouts in the echo test on one core. Nothing else failed.
 
-Laravel Rust, FastAPI and FastAPI Startkit have not been measured yet.
-
 ## How it measures
 
 - **Two machines** in the same Linode data center, on different physical hosts, connected by a private network. The server has 8 dedicated CPU cores (vCPUs) and the load generator has 16.
@@ -58,20 +53,18 @@ Laravel Rust, FastAPI and FastAPI Startkit have not been measured yet.
 
 ## Run it
 
-Rent the machines on Linode and run everything. You need an API token with read and write access to Linodes and Firewalls, and a local copy of the Xito repository. **This costs money until you run `down`**, even if the machines are switched off.
+You need two x86_64 machines with Ubuntu 24.04 on the same private network: a server, and a client with more CPU cores that generates the load. The client must be able to log in to the server with SSH, without a password.
+
+1. Copy this repository to the same path on both machines, and the [Xito repository](https://github.com/fastapi-startkit/fastapi-startkit-xito) to `build/xito` inside it on the server.
+2. Prepare the server with `scripts/setup.sh server`, and the client with `scripts/setup.sh client`.
+3. Start the benchmark on the client. If the server's address is `10.0.0.1`:
 
 ```bash
-export LINODE_TOKEN=...
-scripts/linode.py up ../xito
-scripts/linode.py run
-scripts/linode.py status
-mkdir -p results
-scripts/linode.py fetch results/linode.jsonl
-scripts/linode.py down
-python3 scripts/report.py results/linode.jsonl
+python3 scripts/run.py --server 'ssh root@10.0.0.1' --target 10.0.0.1 --out results/new.jsonl
+python3 scripts/report.py results/new.jsonl
 ```
 
-To use two Ubuntu 24.04 machines of your own, copy this repository to both. Copy Xito to `build/xito` on the server. Then run `scripts/setup.sh server` on one, `scripts/setup.sh client` on the other, and [scripts/run.py](scripts/run.py) on the client.
+A full run takes about 45 minutes. For a quick try, add `--rounds 1 --latency-rounds 1 --modes one --cases json`.
 
 ## Try one server with k6
 
@@ -85,7 +78,6 @@ The comparison uses `wrk` and `wrk2` instead, because k6 needs much more CPU per
 
 ## Limits
 
-- Each framework keeps its default middleware, so some do more work per request. For example, Laravel Rust and FastAPI Startkit add a request ID, and Laravel Rust also trims the text it receives and adds security headers.
 - The results are for one type of x86_64 machine. Others can rank differently.
 - The handlers do almost no work. In a real app, your own code and database usually take most of the time, so the difference between frameworks is smaller.
 - With one core, only the server process is held to that core. The system can handle network traffic on the others.
