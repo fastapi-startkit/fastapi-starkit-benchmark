@@ -4,7 +4,7 @@ Compares plain HTTP speed: no database, no templates, no TLS. The setup follows 
 
 | App | Server |
 |---|---|
-| [Xito](apps/xito/app.codon) | its own, compiled with Codon |
+| [Xito](apps/xito/app.py) | its own, compiled with Codon |
 | [Axum](apps/axum/src/main.rs) | Hyper on Tokio, compiled with Rust |
 | [Laravel Rust](apps/laravel/src/main.rs) | Hyper on Tokio, compiled with Rust |
 | [Starlette](apps/starlette/app.py) | Uvicorn (uvloop, httptools) |
