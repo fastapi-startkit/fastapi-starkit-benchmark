@@ -1,6 +1,0 @@
-{
-  "type": "module",
-  "dependencies": {
-    "fastify": "~5.9.0"
-  }
-}

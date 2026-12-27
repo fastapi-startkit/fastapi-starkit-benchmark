@@ -1,7 +1,0 @@
-framework:
-  github: cubex/framework
-  website: cubex.io
-  version: 4.27
-
-  engines:
-    - workerman

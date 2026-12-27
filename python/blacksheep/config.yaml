@@ -1,7 +1,0 @@
-framework:
-  github: Neoteroi/BlackSheep
-  version: 2.6
-
-  engines:
-    - uvicorn
-    - hypercorn

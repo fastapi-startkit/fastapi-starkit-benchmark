@@ -1,8 +1,0 @@
-framework:
-  github: unjs/h3
-  version: 1.15
-
-  files:
-    - cluster.mjs
-    - app.mjs
-    - package.json

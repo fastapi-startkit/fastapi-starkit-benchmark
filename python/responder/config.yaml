@@ -1,6 +1,0 @@
-framework:
-  website: responder.kennethreitz.org
-  version: 4.0
-
-  engines:
-    - uvicorn

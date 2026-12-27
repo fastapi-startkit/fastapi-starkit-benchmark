@@ -1,6 +1,0 @@
-framework:
-  website: hono.dev
-  version: 4.12
-
-  engines:
-    - deno

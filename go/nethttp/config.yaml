@@ -1,4 +1,0 @@
-framework:
-  website: go.dev
-  # https://go.dev/blog/routing-enhancements
-  version: "1.22"

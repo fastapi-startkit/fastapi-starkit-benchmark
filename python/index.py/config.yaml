@@ -1,8 +1,0 @@
-framework:
-  website: index-py.abersheeran.com
-  version: 0.21
-
-  engines:
-    - uvicorn
-    - hypercorn
-    - daphne

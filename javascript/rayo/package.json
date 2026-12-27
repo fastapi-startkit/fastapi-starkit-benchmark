@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "rayo": "~1.4.0"
-  },
-  "type": "module"
-}

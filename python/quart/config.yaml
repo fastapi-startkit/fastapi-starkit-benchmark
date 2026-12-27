@@ -1,9 +1,0 @@
-framework:
-  website: quart.palletsprojects.com
-  github: pallets/quart
-  version: 0.19
-
-  engines:
-    - uvicorn
-    - hypercorn
-    - daphne
