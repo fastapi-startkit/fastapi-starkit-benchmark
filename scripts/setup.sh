@@ -18,15 +18,11 @@ server() {
   cp apps/xito/app.py build/xito/bench_app.py
   (cd build/xito && .codon/bin/codon build -release -o ../bench-xito bench_app.py)
   curl -LsSf "https://astral.sh/uv/$UV/install.sh" | env UV_INSTALL_DIR="$PWD/build/uv" UV_NO_MODIFY_PATH=1 sh
-  for app in starlette fastapi fastapi-startkit; do
-    build/uv/uv venv -q --clear --python "$PYTHON" "build/venv/$app"
-    build/uv/uv pip install -q --python "build/venv/$app/bin/python" -r "apps/$app/requirements.txt"
-  done
+  build/uv/uv venv -q --clear --python "$PYTHON" build/venv/starlette
+  build/uv/uv pip install -q --python build/venv/starlette/bin/python -r apps/starlette/requirements.txt
   export CARGO_HOME="$PWD/build/cargo" RUSTUP_HOME="$PWD/build/rustup"
   curl -LsSf https://sh.rustup.rs | sh -s -- -yq --no-modify-path --profile minimal --default-toolchain "$RUST"
-  for app in axum laravel; do
-    build/cargo/bin/cargo build -q --release --locked --manifest-path "apps/$app/Cargo.toml" --target-dir "build/$app"
-  done
+  build/cargo/bin/cargo build -q --release --locked --manifest-path apps/axum/Cargo.toml --target-dir build/axum
 }
 
 client() {

@@ -4,8 +4,7 @@ import statistics
 import sys
 
 NAMES = {"xito": "Xito", "axum": "Axum", "starlette-uvicorn": "Starlette on Uvicorn",
-         "starlette-granian": "Starlette on Granian", "fastapi": "FastAPI",
-         "fastapi-startkit": "FastAPI Startkit", "laravel": "Laravel Rust"}
+         "starlette-granian": "Starlette on Granian"}
 CASES = {"json": "GET / (small JSON)", "params": "GET /items/{id}?name= (path and query parameters)",
          "echo": "POST /echo (1 KB JSON, parsed and returned)"}
 NETWORK_GBPS = 6  # what the server's plan allows
