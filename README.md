@@ -55,7 +55,7 @@ Starlette on Uvicorn had 49 timeouts in the echo test on one core. Nothing else 
 
 You need two x86_64 machines with Ubuntu 24.04 on the same private network: a server, and a client with more CPU cores that generates the load. The client must be able to log in to the server with SSH, without a password.
 
-1. Copy this repository to the same path on both machines, and the [Xito repository](https://github.com/fastapi-startkit/fastapi-startkit-xito) to `build/xito` inside it on the server.
+1. Copy this repository to the same path on both machines, and the [Xito repository](https://github.com/fastapi-startkit/xito) to `build/xito` inside it on the server.
 2. Prepare the server with `scripts/setup.sh server`, and the client with `scripts/setup.sh client`.
 3. Start the benchmark on the client. If the server's address is `10.0.0.1`:
 
