@@ -1,6 +1,0 @@
-{
-  "type": "module",
-  "dependencies": {
-    "brahma-firelight": "^1.5.20"
-  }
-}

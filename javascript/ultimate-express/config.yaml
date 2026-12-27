@@ -1,6 +1,0 @@
-framework:
-  github: dimdenGD/ultimate-express
-  version: 2.1
-
-  engines:
-    - uwebsockets

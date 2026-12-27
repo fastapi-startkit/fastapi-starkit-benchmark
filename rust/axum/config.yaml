@@ -1,3 +1,0 @@
-framework:
-  github: tokio-rs/axum
-  version: 0.8

@@ -1,5 +1,0 @@
-{
-  "require": {
-    "ext-swoole": "~6.2.0"
-  }
-}

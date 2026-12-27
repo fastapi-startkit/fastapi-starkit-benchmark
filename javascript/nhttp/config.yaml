@@ -1,6 +1,0 @@
-framework:
-  website: nhttp.deno.dev
-  version: 2.0
-
-  engines:
-    - deno

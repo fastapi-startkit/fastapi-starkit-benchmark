@@ -1,5 +1,0 @@
-{
-  "dependencies": {
-    "@oak/oak": "npm:@jsr/oak__oak@17.1.3"
-  }
-}

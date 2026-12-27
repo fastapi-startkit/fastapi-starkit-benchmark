@@ -1,6 +1,0 @@
-{
-  "type": "module",
-  "dependencies": {
-    "@srfnstack/spliffy": "~1.4.0"
-  }
-}

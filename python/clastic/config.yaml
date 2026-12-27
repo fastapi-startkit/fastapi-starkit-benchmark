@@ -1,8 +1,0 @@
-framework:
-  github: mahmoud/clastic
-  version: 26.0
-
-  engines:
-    - gunicorn
-    - uwsgi
-    - waitress

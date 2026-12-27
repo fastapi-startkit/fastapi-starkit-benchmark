@@ -1,5 +1,0 @@
-framework:
-  github: BackendStack21/0http-bun
-  version: 1.3
-  engines:
-    - bun

@@ -1,2 +1,0 @@
-Depends:
-  httpuv (>= 1.6.0)

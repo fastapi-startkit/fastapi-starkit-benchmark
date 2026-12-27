@@ -1,6 +1,0 @@
-language:
-  version: 3.4
-framework:
-  github: rack-app/rack-app
-  website: github.com/rack-app/rack-app
-  version: 11.0

@@ -1,3 +1,0 @@
-source "https://rubygems.org"
-
-gem "rage-rb", "~> 1.25.0"

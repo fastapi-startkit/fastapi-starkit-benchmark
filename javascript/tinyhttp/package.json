@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "@tinyhttp/app": "~3.0.0"
-  },
-  "type": "module"
-}

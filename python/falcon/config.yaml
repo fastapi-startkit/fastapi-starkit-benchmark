@@ -1,7 +1,0 @@
-framework:
-  website: falconframework.org
-  version: 4.2
-  engines:
-    - gunicorn
-    - uwsgi
-    - waitress

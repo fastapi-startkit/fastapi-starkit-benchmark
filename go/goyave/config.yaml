@@ -1,6 +1,0 @@
-framework:
-  github: go-goyave/goyave
-  version: 5.12
-
-  static_files:
-    - config.json

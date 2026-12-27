@@ -1,6 +1,0 @@
-framework:
-  website: gofiber.io
-  version: 3.3
-
-  engines:
-    - fasthttp
