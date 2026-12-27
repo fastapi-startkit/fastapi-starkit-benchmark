@@ -20,6 +20,32 @@ Each app has three endpoints:
 | `GET /items/7?name=Ada` | `{"id":7,"name":"Ada"}` |
 | `POST /echo` | the 1 KB JSON body, parsed and written again |
 
+## Results
+
+Requests per second on one core, 27 December 2026. Higher is better:
+
+| Server | Small JSON | Parameters | Echo |
+|---|---:|---:|---:|
+| Xito | 31,368 | 28,608 | 18,239 |
+| Axum | 32,202 | 31,467 | 17,447 |
+| Starlette on Granian | 18,959 | 15,707 | 7,555 |
+| Starlette on Uvicorn | 8,288 | 7,418 | 5,189 |
+
+On eight cores:
+
+| Server | Small JSON | Parameters | Echo |
+|---|---:|---:|---:|
+| Xito | 173,099 | 161,858 | 100,220 |
+| Axum | 180,861 | 175,724 | 99,083 |
+| Starlette on Granian | 72,835 | 65,151 | 32,850 |
+| Starlette on Uvicorn | 46,406 | 40,108 | 31,344 |
+
+Axum is 3 to 10% ahead of Xito on the first two tests, and the echo test is about even. A few percent is too little to name a winner from three runs. The [full report](results/2026-12-27.md) adds latency, memory, CPU time and the range of each result. The [raw data](results/2026-12-27.jsonl) has every run.
+
+Starlette on Uvicorn had 49 timeouts in the echo test on one core. Nothing else failed.
+
+Laravel Rust, FastAPI and FastAPI Startkit have not been measured yet.
+
 ## How it measures
 
 - **Two machines** in the same Linode data center, on different physical hosts, connected by a private network. The server has 8 dedicated CPU cores (vCPUs) and the load generator has 16.
@@ -60,7 +86,6 @@ The comparison uses `wrk` and `wrk2` instead, because k6 needs much more CPU per
 ## Limits
 
 - Each framework keeps its default middleware, so some do more work per request. For example, Laravel Rust and FastAPI Startkit add a request ID, and Laravel Rust also trims the text it receives and adds security headers.
-
 - The results are for one type of x86_64 machine. Others can rank differently.
 - The handlers do almost no work. In a real app, your own code and database usually take most of the time, so the difference between frameworks is smaller.
 - With one core, only the server process is held to that core. The system can handle network traffic on the others.
