@@ -15,8 +15,8 @@ mkdir -p build
 
 server() {
   (cd build/xito && scripts/setup.sh)
-  cp apps/xito/app.codon build/xito/bench_app.codon
-  (cd build/xito && .codon/bin/codon build -release -o ../bench-xito bench_app.codon)
+  cp apps/xito/app.py build/xito/bench_app.py
+  (cd build/xito && .codon/bin/codon build -release -o ../bench-xito bench_app.py)
   curl -LsSf "https://astral.sh/uv/$UV/install.sh" | env UV_INSTALL_DIR="$PWD/build/uv" UV_NO_MODIFY_PATH=1 sh
   for app in starlette fastapi fastapi-startkit; do
     build/uv/uv venv -q --clear --python "$PYTHON" "build/venv/$app"
